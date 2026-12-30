@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DriftLine: a 3D drift racer for Android</title>
+<meta name="description" content="DriftLine is a 3D drift racer for Android. Twelve roads, six Kings, six licence plates to take.">
+<meta name="theme-color" content="#ffc60b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DriftLine: a 3D drift racer for Android">
+<meta property="og:description" content="DriftLine is a 3D drift racer for Android. Twelve roads, six Kings, six licence plates to take.">
+<!-- Once the site has an address, put the full URL here: most apps ignore a relative share picture. -->
+<meta property="og:image" content="assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header>
+  <button type="button" class="logo" aria-label="DriftLine, back to the table"><img src="assets/logo.png" width="420" height="84" alt=""></button>
+  <span class="tally" role="group" aria-label="Plates taken"></span>
+  <nav aria-label="Sections"><button type="button" data-i="0">Cars</button><button type="button" data-i="1">Modes</button><button type="button" data-i="2">Maps</button><button type="button" data-i="3">Trailer</button><button type="button" data-i="4">Install</button><button type="button" data-i="5">Feedback</button></nav>
+  <label class="menu"><select id="menu" aria-label="Go to"><option value="-1">Table</option><option value="0">Cars</option><option value="1">Modes</option><option value="2">Maps</option><option value="3">Trailer</option><option value="4">Install</option><option value="5">Feedback</option></select></label>
+  <a class="btn" data-apk role="button" tabindex="0">Download APK</a>
+</header>
+
+<div id="wall">
+  <div class="behind"><h1><!--gen:title-->Twelve roads<!--/gen--></h1></div>
+  <!-- a still picture of the table is added here by js/main.js if 3D cannot run -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <canvas id="c" role="img" aria-label="Twelve game maps as models on a table. Six carry a plate that opens a page. Use the menu, or click a plate or a model."></canvas>
+  <p class="bub say2" hidden></p>
+  <div class="loading" role="progressbar" aria-label="Loading the table" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>Setting the table <b>0%</b></span><i></i></div>
+  <p class="strap"><!--gen:strap-->A 3D drift racer for Android. Six Kings hold six plates. Tap one to open it.<!--/gen--></p>
+  <div class="look" hidden>
+    <div class="top">
+      <button type="button" class="back">Back<span> to the table</span></button>
+      <span class="step">
+        <button type="button" data-step="-1" aria-label="Previous map"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg></button>
+        <button type="button" data-step="1" aria-label="Next map"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg></button>
+      </span>
+    </div>
+    <h2></h2>
+    <p class="d"></p>
+    <div class="opt" data-o="season"><b>Season</b><div role="group" aria-label="Season"></div></div>
+    <div class="opt" data-o="weather"><b>Weather</b><div role="group" aria-label="Weather"></div></div>
+    <div class="opt" data-o="time"><b>Time</b><div role="group" aria-label="Time of day"></div></div>
+    <button type="button" class="btn take"></button>
+  </div>
+  <div class="pick" role="group" aria-label="Maps"></div>
+</div>
+
+<main id="book">
+  <article class="page">
+    <div class="p shot"><div class="num"><h1></h1><p></p></div><p class="bub"></p><div class="who"><b></b><span></span></div></div>
+    <div class="p nita"><small></small><span></span></div>
+    <div class="p map">
+      <!-- map picture added by js/main.js, shown only when 3D cannot run -->
+      <canvas role="img" aria-label="Live model of this chapter's map. Drag to turn it."></canvas>
+      <div class="opt" data-o="season"><div role="group" aria-label="Season"></div></div>
+      <p></p>
+    </div>
+    <section class="p info"><div><h2></h2><p class="lead"></p></div><div class="body"></div></section>
+    <div class="done" hidden><h2>All six plates are yours</h2><a class="btn" data-apk role="button" tabindex="0">Download APK</a></div>
+    <div class="turn"><button type="button" class="btn wall">Back to the table</button><button type="button" class="btn next"></button></div>
+  </article>
+</main>
+
+<noscript><p class="noscript">DriftLine is a 3D drift racer for Android. Turn on JavaScript to see the maps, cars and download button.</p></noscript>
+
+<footer>
+  <div class="contacts"></div>
+  <div class="credits"><!--gen:credits--><p>Midnight Bayline, Maple Switchbacks, Pinewood Ring and Patchwork Ridge are traced from real roads and then altered.</p><p>Road data © OpenStreetMap contributors, available under the Open Database License (<a href="https://www.openstreetmap.org/copyright">openstreetmap.org/copyright</a>)</p><p>Maps of Japan: Geospatial Information Authority of Japan (GSI Maps)</p><p>Heights: Terrain Tiles (Mapzen / AWS Open Data) and its sources</p><p>Patchwork Ridge uses no GSI Maps data.</p><!--/gen--></div>
+</footer>
+<div class="wipe"></div>
+<div class="toast" role="status"></div>
+</body>
+</html>
