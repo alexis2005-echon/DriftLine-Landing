@@ -4,10 +4,10 @@ export default {
   apkUrl: 'https://github.com/alexis2005-echon/DriftLine/releases/download/0.9.6_beta-driftline/DRIFTLINE-0.9.6.apk',
 
   // Version shown on the page. Empty = the version in the game's export_presets.cfg (set by tools/refresh.py)
-  apkVersion: '',
+  apkVersion: '0.9.6',
 
   // APK size in megabytes, as a number. Empty = measured from the game's apk/ folder by tools/refresh.py
-  apkSizeMB: '',
+  apkSizeMB: 107,
 
   // Oldest Android version the game runs on
   minAndroid: '7.0',
