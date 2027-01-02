@@ -1,7 +1,7 @@
 // Every setting of the website. Fill a value in, save, upload. An empty value shows "coming soon".
 export default {
   // Full address of the APK file, for example a GitHub Releases link ending in .apk
-  apkUrl: 'https://github.com/alexis2005-echon/DriftLine/releases/latest/download/DRIFTLINE.apk',
+  apkUrl: 'https://github.com/alexis2005-echon/DriftLine/releases/download/0.9.6_beta-driftline/DRIFTLINE-0.9.6.apk',
 
   // Version shown on the page. Empty = the version in the game's export_presets.cfg (set by tools/refresh.py)
   apkVersion: '',
